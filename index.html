@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing Card Component</title>
+<style>
+.pricing-card {
+  width: 300px;
+  margin: 20px auto;
+  background-color: #fff;
+  box-shadow: 0 0 10px #ccc;
+  padding: 20px;
+  text-align: center;
+  border-radius: 10px;
+  transition: transform 0.3s;
+}
+
+.pricing-card:hover {
+  transform: translateY(-5px);
+}
+
+.card-title {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.card-price {
+  font-size: 18px;
+  color: green;
+  margin-bottom: 15px;
+}
+
+.card-features {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 15px;
+}
+
+.card-features li {
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.card-btn {
+  background: blue;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.card-btn:hover {
+  background: darkblue;
+}
+</style>
+</head>
+<body>
+
+<div id="cards-container"></div>
+
+<script>
+function Card(title, price, features) {
+  const card = document.createElement("div");
+  card.className = "pricing-card";
+
+  const h2 = document.createElement("h2");
+  h2.className = "card-title";
+  h2.textContent = title;
+
+  const p = document.createElement("p");
+  p.className = "card-price";
+  p.textContent = price;
+
+  const ul = document.createElement("ul");
+  ul.className = "card-features";
+  features.forEach(feature => {
+    const li = document.createElement("li");
+    li.textContent = feature;
+    ul.appendChild(li);
+  });
+
+  const button = document.createElement("button");
+  button.className = "card-btn";
+  button.textContent = "Start Trial";
+  // Action fonctionnelle du bouton
+  button.addEventListener("click", () => {
+    alert(`Vous avez choisi le plan "${title}" au prix de ${price}`);
+    // Vous pouvez remplacer alert par une redirection, par ex. :
+    // window.location.href = "page-paiement.html";
+  });
+
+  card.appendChild(h2);
+  card.appendChild(p);
+  card.appendChild(ul);
+  card.appendChild(button);
+
+  return card;
+}
+
+// Exemple d'utilisation
+const container = document.getElementById("cards-container");
+
+container.appendChild(Card("Basic Plan", "$9.99 /month", ["1 GB Storage", "Basic Support", "All Core Features"]));
+container.appendChild(Card("Pro Plan", "$19.99 /month", ["10 GB Storage", "Priority Support", "All Core Features"]));
+container.appendChild(Card("Enterprise Plan", "$49.99 /month", ["Unlimited Storage", "24/7 Support", "All Features"]));
+</script>
+
+</body>
+</html>
